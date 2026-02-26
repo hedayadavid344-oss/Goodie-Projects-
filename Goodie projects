@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goodie Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F2ED;
+      --ink: #1A1714;
+      --muted: #8C887F;
+      --accent: #C9A96E;
+      --white: #FDFAF6;
+      --border: #E2DDD5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cart {
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink); cursor: pointer; background: none; border: none;
+      font-family: 'DM Sans', sans-serif; font-weight: 300;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #EDE8DF 0%, #F5F2ED 60%, #E8E0D4 100%);
+    }
+
+    .hero-text-block {
+      position: relative; z-index: 2;
+      max-width: 680px;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.9s ease forwards 0.2s;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic; color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1rem; color: var(--muted);
+      max-width: 400px; margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .hero-scroll-label {
+      position: absolute; right: 3rem; bottom: 3rem;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); writing-mode: vertical-rl;
+      animation: fadeIn 1.2s ease forwards 1s; opacity: 0;
+    }
+
+    /* COLLECTION */
+    .section {
+      padding: 6rem 3rem;
+    }
+
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem; letter-spacing: -0.02em;
+    }
+
+    .section-link {
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .section-link:hover { color: var(--ink); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .product-card {
+      cursor: pointer;
+      opacity: 0; transform: translateY(20px);
+      transition: transform 0.35s ease;
+    }
+    .product-card.visible { animation: fadeUp 0.6s ease forwards; }
+    .product-card:hover { transform: translateY(-4px); }
+
+    .product-img {
+      width: 100%; aspect-ratio: 3/4;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-img-inner {
+      width: 55%; height: 65%;
+      position: relative;
+    }
+
+    /* Hoodie SVG illustration */
+    .hoodie-svg { width: 100%; height: 100%; }
+
+    .product-tag {
+      position: absolute; top: 1rem; left: 1rem;
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--ink); color: var(--white);
+      padding: 0.3rem 0.7rem;
+    }
+
+    .product-info { padding: 0 0.2rem; }
+
+    .product-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem; letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-meta {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .product-price { font-size: 0.9rem; color: var(--ink); }
+    .product-colors { display: flex; gap: 0.4rem; }
+
+    .color-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* FEATURE STRIP */
+    .feature-strip {
+      background: var(--ink); color: var(--white);
+      padding: 2rem 3rem;
+      display: flex; justify-content: center; gap: 6rem;
+      flex-wrap: wrap;
+    }
+
+    .feature-item {
+      text-align: center;
+    }
+
+    .feature-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.4rem;
+    }
+
+    .feature-value {
+      font-family: 'DM Serif Display', serif; font-size: 1.1rem;
+    }
+
+    /* ABOUT */
+    .about-section {
+      padding: 6rem 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      aspect-ratio: 1;
+      background: var(--white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .about-mark {
+      font-family: 'DM Serif Display', serif;
+      font-size: 8rem; color: var(--border);
+      user-select: none; line-height: 1;
+    }
+
+    .about-initials {
+      position: absolute;
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem; letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .about-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+
+    .about-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem; line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-body {
+      color: var(--muted); line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    /* SIZE GUIDE */
+    .size-section {
+      padding: 4rem 3rem;
+      background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+
+    .size-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .size-table th, .size-table td {
+      padding: 0.9rem 1rem; text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .size-table th {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+    .contact-section {
+      padding: 6rem 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-info { padding-top: 0.5rem; }
+
+    .contact-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem; line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-desc {
+      color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem;
+    }
+
+    .contact-detail {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+
+    .contact-detail-item {
+      display: flex; flex-direction: column; gap: 0.2rem;
+    }
+
+    .contact-detail-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .contact-detail-value {
+      font-size: 0.95rem; color: var(--ink);
+    }
+
+    .contact-form-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--ink);
+    }
+
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--ink); color: var(--white);
+      border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.25s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--accent); }
+
+    .form-success {
+      display: none; text-align: center; padding: 2rem 0;
+    }
+    .form-success-icon {
+      font-size: 2.5rem; margin-bottom: 1rem;
+    }
+    .form-success-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem; margin-bottom: 0.5rem;
+    }
+    .form-success-sub { color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .contact-section { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif; font-size: 1.2rem;
+    }
+
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    .footer-copy { font-size: 0.75rem; color: var(--muted); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(26,23,20,0.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--bg); max-width: 700px; width: 90%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      max-height: 90vh; overflow: auto;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-img {
+      background: var(--white); border-right: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 400px;
+    }
+
+    .modal-body { padding: 2.5rem; }
+
+    .modal-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem; letter-spacing: -0.02em; margin-bottom: 0.5rem;
+    }
+
+    .modal-price { font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+    .modal-label {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.6rem;
+    }
+
+    .size-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .size-btn {
+      width: 44px; height: 44px; border: 1px solid var(--border);
+      background: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; transition: all 0.2s;
+    }
+    .size-btn:hover, .size-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    .color-btns { display: flex; gap: 0.6rem; margin-bottom: 2rem; }
+    .color-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid transparent; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .color-btn.active { border-color: var(--ink); }
+
+    .btn-add {
+      width: 100%; padding: 1rem;
+      background: var(--ink); color: var(--white);
+      border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.25s;
+    }
+    .btn-add:hover { background: var(--accent); }
+
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.5rem; color: var(--muted); z-index: 10;
+    }
+
+    /* CART TOAST */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+      background: var(--ink); color: var(--white);
+      padding: 1rem 1.8rem;
+      font-size: 0.85rem; letter-spacing: 0.05em;
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.35s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 0 1.5rem 4rem; }
+      .section, .about-section, .size-section { padding: 4rem 1.5rem; }
+      .about-section { grid-template-columns: 1fr; gap: 2.5rem; }
+      .feature-strip { gap: 3rem; padding: 2rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; }
+      .modal { grid-template-columns: 1fr; }
+      .modal-img { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Goodie Projects</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#sizing">Sizing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart" id="cartBtn">Bag (<span id="cartCount">0</span>)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-text-block">
+    <p class="hero-eyebrow">New Drop — SS25</p>
+    <h1 class="hero-title">Wear<br><em>something</em><br>good.</h1>
+    <p class="hero-sub">Thoughtfully made hoodies for everyday life. Minimal design, exceptional feel.</p>
+    <a href="#collection" class="btn-primary">Shop Collection</a>
+  </div>
+  <span class="hero-scroll-label">Scroll to explore</span>
+</section>
+
+<!-- FEATURE STRIP -->
+<div class="feature-strip">
+  <div class="feature-item">
+    <div class="feature-label">Material</div>
+    <div class="feature-value">400gsm French Terry</div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-label">Fit</div>
+    <div class="feature-value">Relaxed & Oversized</div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-label">Shipping</div>
+    <div class="feature-value">Free over $100</div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-label">Returns</div>
+    <div class="feature-value">30-Day Guarantee</div>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section class="section" id="collection">
+  <div class="section-header">
+    <h2 class="section-title">The Collection</h2>
+    <a href="#" class="section-link">View All</a>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <div class="about-mark">G</div>
+    <div class="about-initials">GP</div>
+  </div>
+  <div>
+    <p class="about-eyebrow">Our Story</p>
+    <h2 class="about-title">Made with intention, worn with ease.</h2>
+    <p class="about-body">Goodie Projects started with one idea: make the hoodie you reach for every single day. We work with small-batch manufacturers to create pieces that feel as good as they look — soft, durable, and thoughtfully designed.</p>
+    <p class="about-body">Every colorway is chosen with care. Every stitch placed with purpose. No logos. No fuss. Just a really, really good hoodie.</p>
+    <a href="#collection" class="btn-primary">Shop Now</a>
+  </div>
+</section>
+
+<!-- SIZING -->
+<section class="size-section" id="sizing">
+  <div class="section-header" style="border:none; padding:0; margin-bottom:1rem;">
+    <h2 class="section-title">Size Guide</h2>
+  </div>
+  <p style="color:var(--muted); font-size:0.9rem;">All measurements in inches. Our hoodies run slightly oversized — when in doubt, size down.</p>
+  <table class="size-table">
+    <thead>
+      <tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>XS</td><td>40"</td><td>25"</td><td>33"</td></tr>
+      <tr><td>S</td><td>43"</td><td>26"</td><td>34"</td></tr>
+      <tr><td>M</td><td>46"</td><td>27"</td><td>35"</td></tr>
+      <tr><td>L</td><td>49"</td><td>28"</td><td>36"</td></tr>
+      <tr><td>XL</td><td>52"</td><td>29"</td><td>37"</td></tr>
+      <tr><td>XXL</td><td>55"</td><td>30"</td><td>38"</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-info">
+    <p class="about-eyebrow">Get in Touch</p>
+    <h2 class="contact-title">We'd love to hear from you.</h2>
+    <p class="contact-desc">Questions about sizing, orders, wholesale, or anything else — drop us a message and we'll get back to you within 24 hours.</p>
+    <div class="contact-detail">
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Email</span>
+        <span class="contact-detail-value">hello@goodieprojects.com</span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Response Time</span>
+        <span class="contact-detail-value">Within 24 hours, Mon–Fri</span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Orders & Returns</span>
+        <span class="contact-detail-value">30-day hassle-free returns</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form-wrap">
+    <div id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="firstName">First Name</label>
+          <input class="form-input" type="text" id="firstName" placeholder="Jane" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lastName">Last Name</label>
+          <input class="form-input" type="text" id="lastName" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-input" type="email" id="email" placeholder="jane@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="subject">Subject</label>
+        <select class="form-select" id="subject">
+          <option value="">Select a topic...</option>
+          <option>Order Inquiry</option>
+          <option>Returns & Exchanges</option>
+          <option>Sizing Help</option>
+          <option>Wholesale</option>
+          <option>General Question</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="message">Message</label>
+        <textarea class="form-textarea" id="message" placeholder="Tell us how we can help..."></textarea>
+      </div>
+      <button class="form-submit" id="formSubmitBtn">Send Message</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✦</div>
+      <div class="form-success-title">Message sent.</div>
+      <p class="form-success-sub">Thanks for reaching out — we'll be in touch within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Goodie Projects</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Sizing</a>
+    <a href="#">Returns</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Goodie Projects</div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-label">Select Size</div>
+      <div class="size-btns" id="modalSizes"></div>
+      <div class="modal-label">Select Color</div>
+      <div class="color-btns" id="modalColors"></div>
+      <button class="btn-add" id="addToCartBtn">Add to Bag</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+const products = [
+  { id: 1, name: "The Classic", price: 98, tag: "Bestseller", colors: ["#2C2C2C","#F0EBE1","#8B7355"], sizes: ["XS","S","M","L","XL","XXL"], hoodieColor: "#2C2C2C" },
+  { id: 2, name: "The Washed", price: 110, tag: "New", colors: ["#6B7FA3","#9B8EA0","#C4A882"], sizes: ["XS","S","M","L","XL","XXL"], hoodieColor: "#6B7FA3" },
+  { id: 3, name: "The Arch", price: 105, tag: null, colors: ["#D4C5B0","#A8B5A0","#C9A96E"], sizes: ["XS","S","M","L","XL","XXL"], hoodieColor: "#D4C5B0" },
+  { id: 4, name: "The Heavyweight", price: 125, tag: "Limited", colors: ["#1A1714","#8C7B6B","#4A5568"], sizes: ["XS","S","M","L","XL","XXL"], hoodieColor: "#1A1714" },
+];
+
+function hoodieSVG(color) {
+  const shade = 'rgba(0,0,0,0.08)';
+  return `<svg class="hoodie-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Body -->
+    <path d="M40 80 L10 100 L20 200 L180 200 L190 100 L160 80" fill="${color}" stroke="none"/>
+    <!-- Left sleeve -->
+    <path d="M40 80 L10 100 L5 150 L35 155 L50 100" fill="${color}"/>
+    <!-- Right sleeve -->
+    <path d="M160 80 L190 100 L195 150 L165 155 L150 100" fill="${color}"/>
+    <!-- Hood -->
+    <path d="M70 40 Q100 20 130 40 L140 80 Q100 100 60 80 Z" fill="${color}"/>
+    <!-- Kangaroo pocket -->
+    <rect x="70" y="140" width="60" height="35" rx="4" fill="${shade}"/>
+    <!-- Center seam -->
+    <line x1="100" y1="80" x2="100" y2="200" stroke="${shade}" stroke-width="1.5"/>
+    <!-- Cuffs -->
+    <rect x="5" y="148" width="30" height="10" rx="2" fill="${color}" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+    <rect x="165" y="148" width="30" height="10" rx="2" fill="${color}" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+    <!-- Hem -->
+    <rect x="20" y="196" width="160" height="10" rx="2" fill="${color}" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+  </svg>`;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  products.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.style.animationDelay = `${i * 0.12}s`;
+    card.innerHTML = `
+      <div class="product-img">
+        ${p.tag ? `<div class="product-tag">${p.tag}</div>` : ''}
+        <div class="product-img-inner">${hoodieSVG(p.hoodieColor)}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-meta">
+          <span class="product-price">$${p.price}</span>
+          <div class="product-colors">
+            ${p.colors.map(c => `<div class="color-dot" style="background:${c}"></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    card.addEventListener('click', () => openModal(p));
+    grid.appendChild(card);
+  });
+
+  // Intersection observer for card animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.product-card').forEach(c => observer.observe(c));
+}
+
+let cartCount = 0;
+let activeProduct = null;
+
+function openModal(p) {
+  activeProduct = p;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalPrice').textContent = `$${p.price}`;
+  document.getElementById('modalImg').innerHTML = `<div style="width:55%;height:65%">${hoodieSVG(p.hoodieColor)}</div>`;
+
+  const sizesEl = document.getElementById('modalSizes');
+  sizesEl.innerHTML = p.sizes.map(s => `<button class="size-btn">${s}</button>`).join('');
+  sizesEl.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      sizesEl.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  const colorsEl = document.getElementById('modalColors');
+  colorsEl.innerHTML = p.colors.map((c,i) => `<button class="color-btn ${i===0?'active':''}" style="background:${c}" data-color="${c}"></button>`).join('');
+  colorsEl.querySelectorAll('.color-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      colorsEl.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('modalImg').innerHTML = `<div style="width:55%;height:65%">${hoodieSVG(this.dataset.color)}</div>`;
+    });
+  });
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+document.getElementById('modalClose').addEventListener('click', () => {
+  document.getElementById('modalOverlay').classList.remove('open');
+});
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+
+document.getElementById('addToCartBtn').addEventListener('click', () => {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  document.getElementById('modalOverlay').classList.remove('open');
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+});
+
+// CONTACT FORM
+document.getElementById('formSubmitBtn').addEventListener('click', () => {
+  const first = document.getElementById('firstName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!first || !email || !message) {
+    const empties = [];
+    if (!first) empties.push(document.getElementById('firstName'));
+    if (!email) empties.push(document.getElementById('email'));
+    if (!message) empties.push(document.getElementById('message'));
+    empties.forEach(el => { el.style.borderColor = 'var(--accent)'; el.focus(); });
+    setTimeout(() => empties.forEach(el => el.style.borderColor = ''), 2000);
+    return;
+  }
+
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+
+// Clear red border on input
+['firstName','lastName','email','subject','message'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function() {
+    this.style.borderColor = '';
+  });
+});
+
+renderProducts();
+</script>
+</body>
+</html>
